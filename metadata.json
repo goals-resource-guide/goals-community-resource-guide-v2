@@ -1,0 +1,6 @@
+{
+  "name": "GOALS Community Resource Guide",
+  "description": "Redesigned Washington State community resource directory for GOALS (Golden Opportunities and Local Support) with guided intake, crisis triage, smart county matching, and printable referral packets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

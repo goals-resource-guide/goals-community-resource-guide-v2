@@ -33,7 +33,6 @@ import { ResourceDetailDrawer } from './components/ResourceDetailDrawer';
 import { PacketDrawer } from './components/PacketDrawer';
 import { GuidedMatchModal } from './components/GuidedMatchModal';
 import { CrisisDrawer } from './components/CrisisDrawer';
-import { ImprovementsSection } from './components/ImprovementsSection';
 import { AiChatDrawer, AiDetectedFilters } from './components/AiChatDrawer';
 
 const PAGE_SIZE = 18;
@@ -663,49 +662,9 @@ export default function App() {
         </div>
       </main>
 
-      {/* Redesign Breakdown Section (Answers "What would you do to make it better?") */}
-      <ImprovementsSection
-        onTryGuidedMatch={() => setGuidedOpen(true)}
-        onTryCrisisDrawer={() => setCrisisOpen(true)}
-        onTrySamplePacket={() => {
-          const sample = resources
-            .filter(
-              (r) =>
-                (r.primary === 'housing' || r.primary === 'food' || r.primary === 'rent') &&
-                r.phone
-            )
-            .slice(0, 3)
-            .map((r) => r.id);
-          setPacketIds((prev) => (prev.length > 0 ? prev : sample));
-          if (!packetNote) {
-            setPacketNote(
-              'Bring photo ID if available. Call ahead to confirm intake hours and current funding availability.'
-            );
-          }
-          setPacketOpen(true);
-        }}
-        onTrySmartCounty={() => {
-          handleClearAll();
-          setCounty('King County');
-          setIncludeStatewide(false);
-          directoryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-        onTryEligibilitySignals={() => {
-          handleClearAll();
-          setActiveSignals(new Set<SignalFilterKey>(['section8', 'freeOrNoCost']));
-          directoryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-        onTrySynonymSearch={() => {
-          handleClearAll();
-          setSearch('evicted');
-          setSortMode('relevance');
-          directoryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-      />
-
       {/* Clean Institutional Footer */}
       <footer className="no-print border-t border-[#E4DDD4] bg-[#FAF8F5]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5C5466]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5C5466]">
           <div>
             <p className="font-editorial text-sm font-semibold text-[#462269]">
               GOALS · Golden Opportunities and Local Support
@@ -739,17 +698,6 @@ export default function App() {
               Print Referral Packet
             </button>
           </div>
-        </div>
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-          <details className="text-sm text-[#453D4F]">
-            <summary className="w-fit cursor-pointer font-semibold text-[#462269]">How staff can update listings</summary>
-            <ol className="mt-3 ml-5 max-w-2xl list-decimal space-y-1.5">
-              <li>Open <strong>GOALS Community Resources</strong> in Google Drive with an account that can edit it.</li>
-              <li>Add one row per county on the published tab. Enter the program name, one category, county, city, address or intake instructions, phone, website, and details.</li>
-              <li>Set <strong>Active</strong> to <strong>TRUE</strong> to show it, or <strong>FALSE</strong> to hide it.</li>
-              <li>After Google publishes the edit, select <strong>Refresh listings</strong> on this page and search for the program name. Chat uses the same list.</li>
-            </ol>
-          </details>
         </div>
       </footer>
 

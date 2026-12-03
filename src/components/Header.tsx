@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
           GOALS Resource Guide
         </a>
 
-        {/* Zone 2: 5 concise single-line text links */}
+        {/* Zone 2: 4 concise single-line text links */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#5C5466]"
@@ -69,16 +69,6 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Crisis Lines
           </button>
-          <a
-            href="#improvements"
-            onClick={(e) => {
-              e.preventDefault();
-              onJumpToSection('improvements');
-            }}
-            className="hover:text-[#1F1A24] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-          >
-            What Changed
-          </a>
         </nav>
 
         {/* Zone 3: 1 primary action */}
